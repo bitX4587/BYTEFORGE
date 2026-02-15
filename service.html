@@ -1,150 +1,270 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PRODUCTS</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SERVICES</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: sans-serif;
+        background-color: black;
+      }
+
+      /* ── NAVBAR ── */
+      .navbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 20px;
+        padding: 12px 20px;
+        background-color: #222;
+      }
+      .navbar h1 {
+        font-size: 22px;
+        color: white;
+        margin-right: auto;
+      }
+      .navbar a {
+        color: #ccc;
+        text-decoration: none;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+      .navbar a:hover {
+        color: #fff;
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid #ccc;
+      }
+
+      /* ── MAIN: aside | article ── */
+      main {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px 16px;
+        align-items: flex-start;
+      }
+
+      /* Service list column */
+      aside {
+        flex: 1 1 220px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 16px;
+      }
+
+      aside h3 {
+        font-size: 15px;
+        font-weight: bold;
+        color: #333;
+        margin-top: 16px;
+        margin-bottom: 8px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 6px;
+      }
+      aside h3:first-child {
+        margin-top: 0;
+      }
+
+      /* Dropdown rows */
+      .dropdown {
+        margin-bottom: 6px;
+      }
+
+      .dropdown button {
+        width: 100%;
+        text-align: left;
+        padding: 8px 10px;
+        background-color: #f0f2f5;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+      .dropdown button:hover {
+        background-color: #e2e6ea;
+      }
+
+      .dropdown .content {
+        background: #fafafa;
+        border: 1px solid #eee;
+        border-top: none;
+        border-radius: 0 0 4px 4px;
+        padding: 10px;
+      }
+      .dropdown .content p {
+        font-size: 12px;
+        color: #555;
+        line-height: 1.6;
+      }
+
+      /* Announcement article */
+      article {
+        flex: 2 1 260px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+      }
+
+      article h1 {
+        font-size: 20px;
+        margin-bottom: 12px;
+        color: #222;
+      }
+
+      article p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #444;
+        white-space: pre-line;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background-color: #222;
+        color: #aaa;
+        text-align: center;
+        padding: 16px;
+        font-size: 13px;
+        line-height: 2;
+        margin-top: 4px;
+      }
+
+      /* ── TABLET ── */
+      @media (max-width: 768px) {
+        aside {
+          flex: 1 1 100%;
+        }
+        article {
+          flex: 1 1 100%;
+        }
+      }
+
+      /* ── MOBILE ── */
+      @media (max-width: 480px) {
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+        .navbar h1 {
+          font-size: 18px;
+          margin-right: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
     <header></header>
+
     <div class="navbar">
-        <h1>BYTEFORGE ⚒️</h1>
-        <a href="index.html">Home</a>
-        <a href="product.html">Products</a>
-        <a href="service.html">Services</a>
-        <a href="contact.html">Contact</a>
-        <a href="about.html">About us</a>
-    </div> <br>
-    <hr>
+      <h1>BYTEFORGE ⚒️</h1>
+      <a href="index.html">Home</a>
+      <a href="product.html">Products</a>
+      <a href="service.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html">About us</a>
+    </div>
+    <hr />
+
     <main>
-        <aside>
-            <h3>Cloud Services</h3> 
-            <div class="dropdown">
-                <button>byteCloud Storage</button> <br>
-                <div class="content">
-                    <p>
-                        Secure and scalable cloud storage service for data accessibility from anywhere.
-                    <br>
-                    <br>
-                    <br>
-                    $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <div class="dropdown">
-                <button>byteData Management</button> <br>
-                <div class="content">
-                    <p>
-                        Advanced data management and analytics platform in the cloud.
-                    <br>
-                    <br>
-                    <br>
-                    $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <div class="dropdown">
-                <button>byteHost</button>
-                <div class="content">
-                    <p>
-                        A reliable platform-as-a-service for hosting and scaling web applications effortlessly.
-                        <br>
-                        <br>
-                        <br>
-                        $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <h3>Cloud Services</h3> 
-            <div class="dropdown">
-                <button>byteCloud Storage</button> <br>
-                <div class="content">
-                    <p>
-                        Secure and scalable cloud storage service for data accessibility from anywhere.
-                    <br>
-                    <br>
-                    <br>
-                    $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <div class="dropdown">
-                <button>byteData Management</button> <br>
-                <div class="content">
-                    <p>
-                        Advanced data management and analytics platform in the cloud.
-                    <br>
-                    <br>
-                    <br>
-                    $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <div class="dropdown">
-                <button>byteHost</button>
-                <div class="content">
-                    <p>
-                        A reliable platform-as-a-service for hosting and scaling web applications effortlessly.
-                        <br>
-                        <br>
-                        <br>
-                        $5 Dollars
-                    </p>
-                </div>
-            </div>
-        </aside>
-        <article>
-            <h1>📢 ANNOUNCEMENT!!</h1>
+      <!-- Cloud Services aside -->
+      <aside>
+        <h3>Cloud Services</h3>
+
+        <div class="dropdown">
+          <button>byteCloud Storage</button>
+          <div class="content">
             <p>
-                Lorem ipsum dolor sit ame
-                t consectetur 
-                adipisicing elit. Quam vel 
-                dolore porro rem nesciunt ex 
-                est voluptatum quae fugiat.
-                 Ab eaque a cum exercitatio
-                 nem asperiores, provident 
-                 praesentium accusamus temp
-                 oribus dicta.
-                 Lorem ipsum dolor sit ame
-                t consectetur 
-                adipisicing elit. Quam vel 
-                dolore porro rem nesciunt ex 
-                est voluptatum quae fugiat.
-                 Ab eaque a cum exercitatio
-                 nem asperiores, provident 
-                 praesentium accusamus temp
-                 oribus dicta.
-                 Lorem ipsum dolor sit ame
-                t consectetur 
-                adipisicing elit. Quam vel 
-                dolore porro rem nesciunt ex 
-                est voluptatum quae fugiat.
-                 Ab eaque a cum exercitatio
-                 nem asperiores, provident 
-                 praesentium accusamus temp
-                 oribus dicta.
-                 t consectetur 
-                adipisicing elit. Quam vel 
-                dolore porro rem nesciunt ex 
-                est voluptatum quae fugiat.
-                 Ab eaque a cum exercitatio
-                 nem asperiores, provident 
-                 praesentium accusamus temp
-                 oribus dicta.
-                 t consectetur 
-                adipisicing elit. Quam vel 
-                dolore porro rem nesciunt ex 
-                est voluptatum quae fugiat.
-                 Ab eaque a cum exercitatio
-                 nem asperiores, provident 
+              Secure and scalable cloud storage service for data accessibility
+              from anywhere.<br /><br />$5 Dollars
             </p>
-        </article>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button>byteData Management</button>
+          <div class="content">
+            <p>
+              Advanced data management and analytics platform in the cloud.<br /><br />$5
+              Dollars
+            </p>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button>byteHost</button>
+          <div class="content">
+            <p>
+              A reliable platform-as-a-service for hosting and scaling web
+              applications effortlessly.<br /><br />$5 Dollars
+            </p>
+          </div>
+        </div>
+
+        <h3>Cloud Services</h3>
+
+        <div class="dropdown">
+          <button>byteCloud Storage</button>
+          <div class="content">
+            <p>
+              Secure and scalable cloud storage service for data accessibility
+              from anywhere.<br /><br />$5 Dollars
+            </p>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button>byteData Management</button>
+          <div class="content">
+            <p>
+              Advanced data management and analytics platform in the cloud.<br /><br />$5
+              Dollars
+            </p>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button>byteHost</button>
+          <div class="content">
+            <p>
+              A reliable platform-as-a-service for hosting and scaling web
+              applications effortlessly.<br /><br />$5 Dollars
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Announcement -->
+      <article>
+        <h1>📢 ANNOUNCEMENT!!</h1>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam vel
+          dolore porro rem nesciunt ex est voluptatum quae fugiat. Ab eaque a
+          cum exercitationem asperiores, provident praesentium accusamus
+          temporibus dicta. Lorem ipsum dolor sit amet consectetur adipisicing
+          elit. Quam vel dolore porro rem nesciunt ex est voluptatum quae
+          fugiat. Ab eaque a cum exercitationem asperiores, provident
+          praesentium accusamus temporibus dicta. Lorem ipsum dolor sit amet
+          consectetur adipisicing elit. Quam vel dolore porro rem nesciunt ex
+          est voluptatum quae fugiat. Ab eaque a cum exercitationem asperiores,
+          provident praesentium accusamus temporibus dicta.
+        </p>
+      </article>
     </main>
+
     <footer>
-        &copy; Copyright Infringement <br>
-        Author: ByteForge 2024 <br>
-        Design, Create, and Innovate
+      &copy; Copyright Infringement <br />
+      Author: ByteForge 2024 <br />
+      Design, Create, and Innovate
     </footer>
-</body>
+  </body>
 </html>

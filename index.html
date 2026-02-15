@@ -1,191 +1,353 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BYTEFORGE</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: sans-serif;
+        background-color: black;
+      }
+
+      /* ── NAVBAR ── */
+      .navbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 20px;
+        padding: 12px 20px;
+        background-color: #222;
+        color: white;
+      }
+
+      .navbar h1 {
+        font-size: 22px;
+        color: white;
+        margin-right: auto; /* push links to the right on desktop */
+      }
+
+      .navbar a {
+        color: #ccc;
+        text-decoration: none;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+
+      .navbar a:hover {
+        color: #fff;
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid #ccc;
+        margin: 0;
+      }
+
+      /* ── MAIN BOARD ── */
+      main {
+        padding: 16px;
+      }
+
+      .board {
+        display: flex;
+        flex-wrap: wrap; /* key: wraps columns onto new rows on small screens */
+        gap: 16px;
+        align-items: flex-start;
+      }
+
+      /* ── SIDE SECTIONS (winner lists) ── */
+      .side {
+        flex: 1 1 180px; /* grow/shrink, min width 180px before wrapping */
+        min-width: 140px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 12px;
+      }
+
+      .winners {
+        font-size: 16px;
+        margin-bottom: 8px;
+        margin-top: 12px;
+        color: #333;
+      }
+
+      .side .winners:first-child {
+        margin-top: 0;
+      }
+
+      .luckywinners {
+        font-size: 13px;
+        line-height: 1.8;
+        color: #444;
+      }
+
+      /* ── PROMO FORM SECTION ── */
+      .board > section:last-child {
+        flex: 1 1 220px;
+        min-width: 180px;
+      }
+
+      .board > section:last-child form {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .board > section:last-child form img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .board > section:last-child form h1 {
+        font-size: 20px;
+        color: #222;
+      }
+
+      .input {
+        width: 100%;
+        max-width: 280px;
+        padding: 10px 14px;
+        border: 2px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .input:focus {
+        border-color: #555;
+      }
+
+      .button {
+        padding: 8px 20px;
+        border: none;
+        border-radius: 6px;
+        background-color: #333;
+        color: #fff;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        margin: 0 4px;
+      }
+
+      .button:hover {
+        background-color: #555;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background-color: #222;
+        color: #aaa;
+        text-align: center;
+        padding: 16px;
+        font-size: 13px;
+        line-height: 2;
+        margin-top: 20px;
+      }
+
+      /* ── TABLET: 2 winner cols + form below ── */
+      @media (max-width: 768px) {
+        .navbar h1 {
+          width: 100%; /* brand on its own line */
+          margin-right: 0;
+          font-size: 20px;
+        }
+
+        .navbar {
+          justify-content: center;
+        }
+
+        .side {
+          flex: 1 1 calc(50% - 16px); /* 2 columns */
+        }
+
+        .board > section:last-child {
+          flex: 1 1 100%; /* form takes full row */
+        }
+      }
+
+      /* ── MOBILE: single column ── */
+      @media (max-width: 480px) {
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+
+        .navbar h1 {
+          font-size: 18px;
+        }
+
+        .side {
+          flex: 1 1 100%; /* stack all sections */
+        }
+
+        .board > section:last-child {
+          flex: 1 1 100%;
+        }
+
+        .winners {
+          font-size: 14px;
+        }
+
+        .luckywinners {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
     <header></header>
+
     <div class="navbar">
-        <h1>BYTEFORGE ⚒️</h1>
-        <a href="index.html">Home</a>
-        <a href="product.html">Products</a>
-        <a href="service.html">Services</a>
-        <a href="contact.html">Contact</a>
-        <a href="about.html">About us</a>
-    </div> <br>
-    <hr>
+      <h1>BYTEFORGE ⚒️</h1>
+      <a href="index.html">Home</a>
+      <a href="product.html">Products</a>
+      <a href="service.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html">About us</a>
+    </div>
+    <hr />
+
     <main>
-        <div class="board">
-            <section class="side">
-                <h1 class="winners" >Lucky Winners: 📢</h1>
-                <p class="luckywinners">
-                    1.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    2.) LEGUIDLEGUID, JOSH
-                    <br>
-                    3.) DANILO, ACEDILLA
-                    <br>
-                    4.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    5.) LEGUIDLEGUID, JOSH
-                    <br>
-                    6.) DANILO, ACEDILLA
-                    <br>
-                    7.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    8.) LEGUIDLEGUID, JOSH
-                    <br>
-                    9.) DANILO, ACEDILLA
-                    <br>
-                    10.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    11.) LEGUIDLEGUID, JOSH 
-                </p>
-                <h1 class="winners" >Lucky Winners: 📢</h1>
-                <p class="luckywinners">
-                    1.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    2.) LEGUIDLEGUID, JOSH
-                    <br>
-                    3.) DANILO, ACEDILLA
-                    <br>
-                    4.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    5.) LEGUIDLEGUID, JOSH
-                    <br>
-                    6.) DANILO, ACEDILLA
-                    <br>
-                    7.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    8.) LEGUIDLEGUID, JOSH
-                    <br>
-                    9.) DANILO, ACEDILLA
-                    <br>
-                    10.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    11.) LEGUIDLEGUID, JOSH 
-                </p>
-            </section>
-            <section class="side">
-                <h1 class="winners" >Lucky Winners: 📢</h1>
-                <p class="luckywinners">
-                    1.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    2.) LEGUIDLEGUID, JOSH
-                    <br>
-                    3.) DANILO, ACEDILLA
-                    <br>
-                    4.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    5.) LEGUIDLEGUID, JOSH
-                    <br>
-                    6.) DANILO, ACEDILLA
-                    <br>
-                    7.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    8.) LEGUIDLEGUID, JOSH
-                    <br>
-                    9.) DANILO, ACEDILLA
-                    <br>
-                    10.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    11.) LEGUIDLEGUID, JOSH 
-                </p>
-                <h1 class="winners" >Lucky Winners: 📢</h1>
-                <p class="luckywinners">
-                    1.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    2.) LEGUIDLEGUID, JOSH
-                    <br>
-                    3.) DANILO, ACEDILLA
-                    <br>
-                    4.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    5.) LEGUIDLEGUID, JOSH
-                    <br>
-                    6.) DANILO, ACEDILLA
-                    <br>
-                    7.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    8.) LEGUIDLEGUID, JOSH
-                    <br>
-                    9.) DANILO, ACEDILLA
-                    <br>
-                    10.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    11.) LEGUIDLEGUID, JOSH 
-                </p>
-            </section>
-            <section class="side">
-                <h1 class="winners" >Lucky Winners: 📢</h1>
-                <p class="luckywinners">
-                    1.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    2.) LEGUIDLEGUID, JOSH
-                    <br>
-                    3.) DANILO, ACEDILLA
-                    <br>
-                    4.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    5.) LEGUIDLEGUID, JOSH
-                    <br>
-                    6.) DANILO, ACEDILLA
-                    <br>
-                    7.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    8.) LEGUIDLEGUID, JOSH
-                    <br>
-                    9.) DANILO, ACEDILLA
-                    <br>
-                    10.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    11.) LEGUIDLEGUID, JOSH 
-                </p>
-                <h1 class="winners" >Lucky Winners: 📢</h1>
-                <p class="luckywinners">
-                    1.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    2.) LEGUIDLEGUID, JOSH
-                    <br>
-                    3.) DANILO, ACEDILLA
-                    <br>
-                    4.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    5.) LEGUIDLEGUID, JOSH
-                    <br>
-                    6.) DANILO, ACEDILLA
-                    <br>
-                    7.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    8.) LEGUIDLEGUID, JOSH
-                    <br>
-                    9.) DANILO, ACEDILLA
-                    <br>
-                    10.) LULLEGAO, JAKE LYNARD
-                    <br>
-                    11.) LEGUIDLEGUID, JOSH 
-                </p>
-            </section>
-            <section>
-                <form>
-                    <img src="img/logo.png" alt="logo" width="500px">
-                    <h1>ENTER PROMO</h1>
-                    <p class="luckywinners">for more rewards!!...</p> <br>
-                    <input class="input" type="text" maxlength="13" placeholder="1BX65PDABBZ3L" required> <br>
-                    <input class="button" type="reset"></input>
-                    <input class="button" type="submit"></input>
-                    <br> <small>&copy;Copyright Trademark</small>
-                </form>    
-            </section>
-        </div>
+      <div class="board">
+        <!-- Winner column 1 -->
+        <section class="side">
+          <h1 class="winners">Lucky Winners: 📢</h1>
+          <p class="luckywinners">
+            1.) LULLEGAO, JAKE LYNARD<br />
+            2.) LEGUIDLEGUID, JOSH<br />
+            3.) DANILO, ACEDILLA<br />
+            4.) LULLEGAO, JAKE LYNARD<br />
+            5.) LEGUIDLEGUID, JOSH<br />
+            6.) DANILO, ACEDILLA<br />
+            7.) LULLEGAO, JAKE LYNARD<br />
+            8.) LEGUIDLEGUID, JOSH<br />
+            9.) DANILO, ACEDILLA<br />
+            10.) LULLEGAO, JAKE LYNARD<br />
+            11.) LEGUIDLEGUID, JOSH
+          </p>
+          <h1 class="winners">Lucky Winners: 📢</h1>
+          <p class="luckywinners">
+            1.) LULLEGAO, JAKE LYNARD<br />
+            2.) LEGUIDLEGUID, JOSH<br />
+            3.) DANILO, ACEDILLA<br />
+            4.) LULLEGAO, JAKE LYNARD<br />
+            5.) LEGUIDLEGUID, JOSH<br />
+            6.) DANILO, ACEDILLA<br />
+            7.) LULLEGAO, JAKE LYNARD<br />
+            8.) LEGUIDLEGUID, JOSH<br />
+            9.) DANILO, ACEDILLA<br />
+            10.) LULLEGAO, JAKE LYNARD<br />
+            11.) LEGUIDLEGUID, JOSH
+          </p>
+        </section>
+
+        <!-- Winner column 2 -->
+        <section class="side">
+          <h1 class="winners">Lucky Winners: 📢</h1>
+          <p class="luckywinners">
+            1.) LULLEGAO, JAKE LYNARD<br />
+            2.) LEGUIDLEGUID, JOSH<br />
+            3.) DANILO, ACEDILLA<br />
+            4.) LULLEGAO, JAKE LYNARD<br />
+            5.) LEGUIDLEGUID, JOSH<br />
+            6.) DANILO, ACEDILLA<br />
+            7.) LULLEGAO, JAKE LYNARD<br />
+            8.) LEGUIDLEGUID, JOSH<br />
+            9.) DANILO, ACEDILLA<br />
+            10.) LULLEGAO, JAKE LYNARD<br />
+            11.) LEGUIDLEGUID, JOSH
+          </p>
+          <h1 class="winners">Lucky Winners: 📢</h1>
+          <p class="luckywinners">
+            1.) LULLEGAO, JAKE LYNARD<br />
+            2.) LEGUIDLEGUID, JOSH<br />
+            3.) DANILO, ACEDILLA<br />
+            4.) LULLEGAO, JAKE LYNARD<br />
+            5.) LEGUIDLEGUID, JOSH<br />
+            6.) DANILO, ACEDILLA<br />
+            7.) LULLEGAO, JAKE LYNARD<br />
+            8.) LEGUIDLEGUID, JOSH<br />
+            9.) DANILO, ACEDILLA<br />
+            10.) LULLEGAO, JAKE LYNARD<br />
+            11.) LEGUIDLEGUID, JOSH
+          </p>
+        </section>
+
+        <!-- Winner column 3 -->
+        <section class="side">
+          <h1 class="winners">Lucky Winners: 📢</h1>
+          <p class="luckywinners">
+            1.) LULLEGAO, JAKE LYNARD<br />
+            2.) LEGUIDLEGUID, JOSH<br />
+            3.) DANILO, ACEDILLA<br />
+            4.) LULLEGAO, JAKE LYNARD<br />
+            5.) LEGUIDLEGUID, JOSH<br />
+            6.) DANILO, ACEDILLA<br />
+            7.) LULLEGAO, JAKE LYNARD<br />
+            8.) LEGUIDLEGUID, JOSH<br />
+            9.) DANILO, ACEDILLA<br />
+            10.) LULLEGAO, JAKE LYNARD<br />
+            11.) LEGUIDLEGUID, JOSH
+          </p>
+          <h1 class="winners">Lucky Winners: 📢</h1>
+          <p class="luckywinners">
+            1.) LULLEGAO, JAKE LYNARD<br />
+            2.) LEGUIDLEGUID, JOSH<br />
+            3.) DANILO, ACEDILLA<br />
+            4.) LULLEGAO, JAKE LYNARD<br />
+            5.) LEGUIDLEGUID, JOSH<br />
+            6.) DANILO, ACEDILLA<br />
+            7.) LULLEGAO, JAKE LYNARD<br />
+            8.) LEGUIDLEGUID, JOSH<br />
+            9.) DANILO, ACEDILLA<br />
+            10.) LULLEGAO, JAKE LYNARD<br />
+            11.) LEGUIDLEGUID, JOSH
+          </p>
+        </section>
+
+        <!-- Promo form -->
+        <section>
+          <form>
+            <img src="img/logo.png" alt="logo" width="500px" />
+            <h1>ENTER PROMO</h1>
+            <p class="luckywinners">for more rewards!!...</p>
+            <input
+              class="input"
+              type="text"
+              maxlength="13"
+              placeholder="1BX65PDABBZ3L"
+              required
+            />
+            <div>
+              <input class="button" type="reset" />
+              <input class="button" type="submit" />
+            </div>
+            <small>&copy; Copyright Trademark</small>
+          </form>
+        </section>
+      </div>
     </main>
+
     <footer>
-        &copy; Copyright Infringement <br>
-        Author: ByteForge 2024 <br>
-        Design, Create, and Innovate
+      &copy; Copyright Infringement <br />
+      Author: ByteForge 2024 <br />
+      Design, Create, and Innovate
     </footer>
-</body>
+  </body>
 </html>

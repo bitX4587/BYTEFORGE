@@ -1,220 +1,340 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PRODUCTS</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: sans-serif;
+        background-color: black;
+      }
+
+      /* ── NAVBAR ── */
+      .navbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 20px;
+        padding: 12px 20px;
+        background-color: #222;
+      }
+      .navbar h1 {
+        font-size: 22px;
+        color: white;
+        margin-right: auto;
+      }
+      .navbar a {
+        color: #ccc;
+        text-decoration: none;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+      .navbar a:hover {
+        color: #fff;
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid #ccc;
+      }
+
+      /* ── MAIN: aside | aside | article ── */
+      main {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px 16px;
+        align-items: flex-start;
+      }
+
+      /* Product list columns */
+      aside {
+        flex: 1 1 200px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 16px;
+      }
+
+      aside h3 {
+        font-size: 15px;
+        font-weight: bold;
+        color: #333;
+        margin-top: 16px;
+        margin-bottom: 8px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 6px;
+      }
+      aside h3:first-child {
+        margin-top: 0;
+      }
+
+      /* Dropdown rows */
+      .dropdown {
+        margin-bottom: 6px;
+      }
+
+      .dropdown button {
+        width: 100%;
+        text-align: left;
+        padding: 8px 10px;
+        background-color: #f0f2f5;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      .dropdown button:hover {
+        background-color: #e2e6ea;
+      }
+
+      .dropdown .content {
+        background: #fafafa;
+        border: 1px solid #eee;
+        border-top: none;
+        border-radius: 0 0 4px 4px;
+        padding: 10px;
+      }
+
+      .dropdown .content p {
+        font-size: 12px;
+        color: #555;
+        line-height: 1.6;
+      }
+
+      /* Announcement article */
+      article {
+        flex: 2 1 260px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+      }
+
+      article h1 {
+        font-size: 20px;
+        margin-bottom: 12px;
+        color: #222;
+      }
+
+      article p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #444;
+        white-space: pre-line;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background-color: #222;
+        color: #aaa;
+        text-align: center;
+        padding: 16px;
+        font-size: 13px;
+        line-height: 2;
+        margin-top: 4px;
+      }
+
+      /* ── TABLET ── */
+      @media (max-width: 768px) {
+        aside {
+          flex: 1 1 calc(50% - 20px);
+        }
+        article {
+          flex: 1 1 100%;
+        }
+      }
+
+      /* ── MOBILE ── */
+      @media (max-width: 480px) {
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+        .navbar h1 {
+          font-size: 18px;
+          margin-right: 0;
+        }
+        aside,
+        article {
+          flex: 1 1 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
     <header></header>
+
     <div class="navbar">
-        <h1>BYTEFORGE ⚒️</h1>
-        <a href="index.html">Home</a>
-        <a href="product.html">Products</a>
-        <a href="service.html">Services</a>
-        <a href="contact.html">Contact</a>
-        <a href="about.html">About us</a>
-    </div> <br>
-    <hr>
+      <h1>BYTEFORGE ⚒️</h1>
+      <a href="index.html">Home</a>
+      <a href="product.html">Products</a>
+      <a href="service.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html">About us</a>
+    </div>
+    <hr />
+
     <main>
-        <aside>
-            <h3>Operating Systems</h3> 
-            <div class="dropdown">
-                <button>ByteOS Personal</button>  <br>
-                <div class="content">
-                    <p>
-                        Designed for personal computers, providing a seamless user experience with enhanced security and performance.
-                        <br>
-                        <br>
-                        $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <div class="dropdown">
-                <button>ByteOS Server</button> <br>
-                <div class="content">
-                    <p>
-                        Tailored for server environments, offering robustness and scalability for enterprise applications.
-                        <br>
-                        <br>
-                        $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <div class="dropdown">
-                <button>ByteOS Mobile</button> <br> 
-                <div class="content">
-                    <p>
-                        A versatile operating system for mobile devices, optimizing usability and connectivity on the go.
-                        <br>
-                        <br>
-                        <br>
-                        $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <h3>Productivity Software</h3> 
-            <div class="dropdown">
-                <button>byteWord</button> <br>
-                <div class="content">
-                    <p>
-                        A dynamic word processing tool for crafting documents with ease.
-                        <br>
-                        <br>
-                        <br>
-                        $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <div class="dropdown">
-                <button>byteSheet</button> <br>
-                <div class="content">
-                    <p>
-                        A powerful spreadsheet application for data analysis and visualization.
-                        <br>
-                        <br>
-                        <br>
-                        $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <div class="dropdown">
-                <button>byteShow</button> <br> 
-                <div class="content">
-                    <p>
-                        A creative presentation tool for designing impactful slide decks.
-                        <br>
-                        <br>
-                        <br>
-                        $5 Dollars
-                    </p>
-                </div>
-            </div>
-        </aside>
-        <aside>
-            <h3>Enterprise Solutions</h3> 
-            <div class="dropdown">
-                <button>byteCRM</button>  <br>
-                <div class="content">
-                    <p>
-                        A customer relationship management system that optimizes customer interactions and boosts sales efficiency.
-                        <br>
-                        <br>
-                        $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <div class="dropdown">
-                <button>byteERP</button> <br>
-                <div class="content">
-                    <p>
-                        An integrated enterprise resource planning system that manages all core business processes.
-                        <br>
-                        <br>
-                        $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <div class="dropdown">
-                <button>byteBI</button> <br> 
-                <div class="content">
-                    <p>
-                        A business intelligence platform for actionable insights and data-driven decision-making.
-                        <br>
-                        <br>
-                        <br>
-                        $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <h3>Development Tools</h3> 
-            <div class="dropdown">
-                <button>byteDev IDE</button>
-                <div class="content">
-                    <p>
-                        A comprehensive integrated development environment tailored for streamlined coding and testing.
-                        <br>
-                        <br>
-                        $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <div class="dropdown">
-                <button>byteKit SDK</button>
-                <div class="content">
-                    <p>
-                        A robust software development kit providing essential tools and APIs for developers.
-                        <br>
-                        <br>
-                        <br>
-                        $5 Dollars
-                    </p>
-                </div>
-            </div>
-            <div class="dropdown">
-                <button>byteFrame</button>
-                <div class="content">
-                    <p>
-                        A set of pre-built frameworks designed to accelerate the development of web and mobile applications.
-                        <br>
-                        <br>
-                        $5 Dollars
-                    </p>
-                </div>
-            </div>
-        </aside>
-        <article>
-            <h1>📢 ANNOUNCEMENT!!</h1>
+      <!-- Left aside -->
+      <aside>
+        <h3>Operating Systems</h3>
+
+        <div class="dropdown">
+          <button>ByteOS Personal</button>
+          <div class="content">
             <p>
-                Lorem ipsum dolor sit ame
-                t consectetur 
-                adipisicing elit. Quam vel 
-                dolore porro rem nesciunt ex 
-                est voluptatum quae fugiat.
-                 Ab eaque a cum exercitatio
-                 nem asperiores, provident 
-                 praesentium accusamus temp
-                 oribus dicta.
-                 Lorem ipsum dolor sit ame
-                t consectetur 
-                adipisicing elit. Quam vel 
-                dolore porro rem nesciunt ex 
-                est voluptatum quae fugiat.
-                 Ab eaque a cum exercitatio
-                 nem asperiores, provident 
-                 praesentium accusamus temp
-                 oribus dicta.
-                 Lorem ipsum dolor sit ame
-                t consectetur 
-                adipisicing elit. Quam vel 
-                dolore porro rem nesciunt ex 
-                est voluptatum quae fugiat.
-                 Ab eaque a cum exercitatio
-                 nem asperiores, provident 
-                 praesentium accusamus temp
-                 oribus dicta.
-                 t consectetur 
-                adipisicing elit. Quam vel 
-                dolore porro rem nesciunt ex 
-                est voluptatum quae fugiat.
-                 Ab eaque a cum exercitatio
-                 nem asperiores, provident 
-                 praesentium accusamus temp
-                 oribus dicta.
-                 t consectetur 
-                adipisicing elit. Quam vel 
-                dolore porro rem nesciunt ex 
-                est voluptatum quae fugiat.
-                 Ab eaque a cum exercitatio
-                 nem asperiores, provident 
+              Designed for personal computers, providing a seamless user
+              experience with enhanced security and performance.<br /><br />$5
+              Dollars
             </p>
-        </article>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button>ByteOS Server</button>
+          <div class="content">
+            <p>
+              Tailored for server environments, offering robustness and
+              scalability for enterprise applications.<br /><br />$5 Dollars
+            </p>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button>ByteOS Mobile</button>
+          <div class="content">
+            <p>
+              A versatile operating system for mobile devices, optimizing
+              usability and connectivity on the go.<br /><br />$5 Dollars
+            </p>
+          </div>
+        </div>
+
+        <h3>Productivity Software</h3>
+
+        <div class="dropdown">
+          <button>byteWord</button>
+          <div class="content">
+            <p>
+              A dynamic word processing tool for crafting documents with
+              ease.<br /><br />$5 Dollars
+            </p>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button>byteSheet</button>
+          <div class="content">
+            <p>
+              A powerful spreadsheet application for data analysis and
+              visualization.<br /><br />$5 Dollars
+            </p>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button>byteShow</button>
+          <div class="content">
+            <p>
+              A creative presentation tool for designing impactful slide
+              decks.<br /><br />$5 Dollars
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right aside -->
+      <aside>
+        <h3>Enterprise Solutions</h3>
+
+        <div class="dropdown">
+          <button>byteCRM</button>
+          <div class="content">
+            <p>
+              A customer relationship management system that optimizes customer
+              interactions and boosts sales efficiency.<br /><br />$5 Dollars
+            </p>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button>byteERP</button>
+          <div class="content">
+            <p>
+              An integrated enterprise resource planning system that manages all
+              core business processes.<br /><br />$5 Dollars
+            </p>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button>byteBI</button>
+          <div class="content">
+            <p>
+              A business intelligence platform for actionable insights and
+              data-driven decision-making.<br /><br />$5 Dollars
+            </p>
+          </div>
+        </div>
+
+        <h3>Development Tools</h3>
+
+        <div class="dropdown">
+          <button>byteDev IDE</button>
+          <div class="content">
+            <p>
+              A comprehensive integrated development environment tailored for
+              streamlined coding and testing.<br /><br />$5 Dollars
+            </p>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button>byteKit SDK</button>
+          <div class="content">
+            <p>
+              A robust software development kit providing essential tools and
+              APIs for developers.<br /><br />$5 Dollars
+            </p>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button>byteFrame</button>
+          <div class="content">
+            <p>
+              A set of pre-built frameworks designed to accelerate the
+              development of web and mobile applications.<br /><br />$5 Dollars
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Announcement -->
+      <article>
+        <h1>📢 ANNOUNCEMENT!!</h1>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam vel
+          dolore porro rem nesciunt ex est voluptatum quae fugiat. Ab eaque a
+          cum exercitationem asperiores, provident praesentium accusamus
+          temporibus dicta. Lorem ipsum dolor sit amet consectetur adipisicing
+          elit. Quam vel dolore porro rem nesciunt ex est voluptatum quae
+          fugiat. Ab eaque a cum exercitationem asperiores, provident
+          praesentium accusamus temporibus dicta. Lorem ipsum dolor sit amet
+          consectetur adipisicing elit. Quam vel dolore porro rem nesciunt ex
+          est voluptatum quae fugiat. Ab eaque a cum exercitationem asperiores,
+          provident praesentium accusamus temporibus dicta.
+        </p>
+      </article>
     </main>
+
     <footer>
-        &copy; Copyright Infringement <br>
-        Author: ByteForge 2024 <br>
-        Design, Create, and Innovate
+      &copy; Copyright Infringement <br />
+      Author: ByteForge 2024 <br />
+      Design, Create, and Innovate
     </footer>
-</body>
+  </body>
 </html>
